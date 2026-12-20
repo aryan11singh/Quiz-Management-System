@@ -23,12 +23,15 @@ def play_quiz(conn):
         return
 
     total_avail = len(all_questions)
+    max_q = min(50, total_avail)
+    min_q = min(5, max_q)
+    default_q = min(10, max_q)
     try:
-        n_input = input(f"Choose number of questions to attempt (5 to {min(50, total_avail)}, default: 10): ").strip()
-        num_q = int(n_input) if n_input else 10
-        num_q = max(1, min(num_q, total_avail))
+        n_input = input(f"Choose number of questions to attempt ({min_q} to {max_q}, default: {default_q}): ").strip()
+        num_q = int(n_input) if n_input else default_q
+        num_q = max(min_q, min(num_q, max_q))
     except ValueError:
-        num_q = min(10, total_avail)
+        num_q = default_q
 
     # Randomize question selection so new unique questions appear every time
     questions = random.sample(all_questions, num_q)
